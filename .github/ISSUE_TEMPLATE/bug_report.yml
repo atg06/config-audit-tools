@@ -15,7 +15,9 @@ body:
       label: Tool
       description: Which part of the repository is affected?
       options:
+        - "tool: file-disguise-audit"
         - "tool: git-config-audit"
+        - "tool: mail-auth-audit"
         - "tool: npmrc-audit"
         - "tool: push-email-guard"
         - "tool: ssh-config-audit"

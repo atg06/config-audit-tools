@@ -24,10 +24,12 @@ jobs:
             echo "== $t (sh)";   sh "$t"
             echo "== $t (dash)"; TEST_SHELL=dash dash "$t"
           done
-      - name: Run installer tests
-        run: sh tests/install.sh
-      - name: Check issue-form dropdown lists every tool
-        run: sh tests/issue-dropdown.sh
+      - name: Run repository tests (every tests/*.sh)
+        run: |
+          set -eu
+          for t in tests/*.sh; do
+            echo "== $t"; sh "$t"
+          done
       - name: Check hooks parse
         run: |
           bash -n .githooks/pre-commit

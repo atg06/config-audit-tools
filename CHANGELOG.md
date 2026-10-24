@@ -8,6 +8,13 @@ Every tool prints the project version with `--version`.
 
 ## [Unreleased]
 
+### Added
+
+- `file-disguise-audit`: read-only auditor for disguised files (executable bytes
+  behind a document/image name, double extensions, right-to-left override,
+  risky and macro-enabled types); checks FDA001-FDA011, reads only the first
+  64 bytes. Tests: 147; added to `install.sh` (six tools).
+
 ## [0.1.0] - Unreleased
 
 First release. The tools were first developed in a larger repository and moved here on 2026-10-24.
@@ -24,9 +31,11 @@ First release. The tools were first developed in a larger repository and moved h
   Tests: 98.
 - `npmrc-audit`: static, read-only auditor for risky `.npmrc` settings;
   checks NPA001-NPA006, never prints secret values. Tests: 60.
-- `install.sh`: installs the four tools into `~/.local/bin` (or `--prefix DIR`),
+- `mail-auth-audit`: read-only auditor for SPF, DMARC and DKIM DNS records
+  (offline `--file` mode or live lookup); checks MAA001-MAA023. Tests: 133.
+- `install.sh`: installs the five tools into `~/.local/bin` (or `--prefix DIR`),
   with `--dry-run` and `--uninstall`; no root, no downloads, no PATH editing.
-  Tests: 63.
+  Tests: 63 (five tools).
 - `CONVENTIONS.md`, CI (all suites under `sh` and `dash`, installer tests,
   issue-form dropdown check, gitleaks), git hooks, issue and PR templates.
 

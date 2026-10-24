@@ -9,7 +9,9 @@
 TOOLS='push-email-guard/push-email-guard:push-email-guard
 git-config-audit/git-config-audit.sh:git-config-audit
 ssh-config-audit/ssh-config-audit.sh:ssh-config-audit
-npmrc-audit/npmrc-audit.sh:npmrc-audit'
+npmrc-audit/npmrc-audit.sh:npmrc-audit
+mail-auth-audit/mail-auth-audit.sh:mail-auth-audit
+file-disguise-audit/file-disguise-audit.sh:file-disguise-audit'
 
 PREFIX=
 DRY_RUN=0
@@ -21,8 +23,9 @@ usage() {
     cat <<'USAGE'
 Usage: sh install.sh [options]
 
-Copies push-email-guard, git-config-audit, ssh-config-audit and npmrc-audit from
-tools/ into a bin directory (default: ~/.local/bin).
+Copies push-email-guard, git-config-audit, ssh-config-audit, npmrc-audit,
+mail-auth-audit and file-disguise-audit from tools/ into a bin directory
+(default: ~/.local/bin).
 
 Options:
   --prefix DIR   install into DIR instead of ~/.local/bin
