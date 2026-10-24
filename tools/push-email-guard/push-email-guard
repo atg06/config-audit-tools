@@ -1,0 +1,151 @@
+#!/bin/sh
+# push-email-guard: refuse to push commits whose author or committer email
+# is not on an allowlist (default: GitHub noreply addresses).
+# MIT License. Requires only git and a POSIX shell.
+
+VERSION=0.1.0
+ZERO=0000000000000000000000000000000000000000
+DEFAULT_ALLOW='*@users.noreply.github.com'
+
+usage() {
+    cat <<'USAGE'
+Usage:
+  push-email-guard check [<rev-range>...]   Check commits (default: commits not on any remote)
+  push-email-guard pre-push <remote> [url]  Hook mode: read ref lines from stdin
+  push-email-guard install [--force]        Install as this repository's pre-push hook
+  push-email-guard allowlist                Print the effective allowlist
+  push-email-guard --version | --help
+
+Allowlist (glob patterns, case-insensitive), merged from:
+  git config --add pushEmailGuard.allow '<pattern>'
+  PUSH_EMAIL_GUARD_ALLOW='<pattern> <pattern>'   (space or comma separated)
+If neither is set, the default is: *@users.noreply.github.com
+
+Exit codes: 0 ok, 1 disallowed email found, 2 usage or git error.
+USAGE
+}
+
+die() { printf 'push-email-guard: %s\n' "$*" >&2; exit 2; }
+
+lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+
+allowlist() {
+    {
+        git config --get-all pushEmailGuard.allow 2>/dev/null
+        if [ -n "${PUSH_EMAIL_GUARD_ALLOW:-}" ]; then
+            printf '%s\n' "$PUSH_EMAIL_GUARD_ALLOW" | tr ', ' '\n\n'
+        fi
+    } | sed '/^[[:space:]]*$/d' > "$TMP_ALLOW"
+    if [ ! -s "$TMP_ALLOW" ]; then
+        printf '%s\n' "$DEFAULT_ALLOW" > "$TMP_ALLOW"
+    fi
+    cat "$TMP_ALLOW"
+}
+
+is_allowed() {
+    _e=$(lower "$1")
+    while IFS= read -r _p; do
+        _p=$(lower "$_p")
+        # shellcheck disable=SC2254
+        case $_e in $_p) return 0 ;; esac
+    done < "$TMP_ALLOW"
+    return 1
+}
+
+# check_revs <git rev-list args...>; appends violations to $TMP_BAD
+check_revs() {
+    git log --no-mailmap --format='%H%x09%ae%x09%ce%x09%s' "$@" > "$TMP_LOG" \
+        || die "git log failed for: $*"
+    while IFS="$(printf '\t')" read -r _sha _ae _ce _subj; do
+        [ -n "$_sha" ] || continue
+        COUNT=$((COUNT + 1))
+        if ! is_allowed "$_ae"; then
+            printf '%s author    <%s>  %s\n' "$(printf %.12s "$_sha")" "$_ae" "$_subj" >> "$TMP_BAD"
+        fi
+        if ! is_allowed "$_ce"; then
+            printf '%s committer <%s>  %s\n' "$(printf %.12s "$_sha")" "$_ce" "$_subj" >> "$TMP_BAD"
+        fi
+    done < "$TMP_LOG"
+}
+
+report() {
+    if [ -s "$TMP_BAD" ]; then
+        printf 'push-email-guard: commits with emails outside the allowlist:\n' >&2
+        sort -u "$TMP_BAD" | sed 's/^/  /' >&2
+        printf 'Allowed patterns:\n' >&2
+        sed 's/^/  /' "$TMP_ALLOW" >&2
+        printf 'Fix: git config user.email <allowed address>, then rewrite the commits, e.g.\n' >&2
+        printf '  git rebase -r <base> --exec "git commit --amend --no-edit --reset-author"\n' >&2
+        return 1
+    fi
+    printf 'push-email-guard: %d commit(s) checked, all emails allowed.\n' "$COUNT" >&2
+    return 0
+}
+
+cmd_install() {
+    _force=0
+    [ "${1:-}" = "--force" ] && _force=1
+    _hooks=$(git rev-parse --git-path hooks) || die "not inside a git repository"
+    mkdir -p "$_hooks" || die "cannot create $_hooks"
+    _hook="$_hooks/pre-push"
+    if [ -e "$_hook" ] && [ "$_force" -ne 1 ]; then
+        die "$_hook already exists; re-run with --force to replace it"
+    fi
+    _self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+    cat > "$_hook" <<HOOK
+#!/bin/sh
+# installed by push-email-guard $VERSION
+exec sh "$_self" pre-push "\$@"
+HOOK
+    chmod +x "$_hook"
+    printf 'push-email-guard: installed %s\n' "$_hook"
+}
+
+cmd_pre_push() {
+    _remote=${1:-}
+    while read -r _lref _lsha _rref _rsha; do
+        [ -n "$_lsha" ] || continue
+        [ "$_lsha" = "$ZERO" ] && continue           # branch deletion
+        if [ "$_rsha" = "$ZERO" ] || ! git cat-file -e "$_rsha^{commit}" 2>/dev/null; then
+            # new branch, or remote tip unknown locally: everything not yet on this remote
+            if [ -n "$_remote" ]; then
+                check_revs "$_lsha" --not --remotes="$_remote"
+            else
+                check_revs "$_lsha" --not --remotes
+            fi
+        else
+            check_revs "$_rsha..$_lsha"
+        fi
+    done
+    report
+}
+
+main() {
+    git rev-parse --git-dir >/dev/null 2>&1 || {
+        case ${1:-} in -h|--help|--version|"") ;; *) die "not inside a git repository" ;; esac
+    }
+    TMPD=$(mktemp -d 2>/dev/null || mktemp -d -t peg) || die "mktemp failed"
+    trap 'rm -rf "$TMPD"' EXIT INT TERM
+    TMP_ALLOW=$TMPD/allow; TMP_LOG=$TMPD/log; TMP_BAD=$TMPD/bad
+    : > "$TMP_BAD"; COUNT=0
+
+    case ${1:-} in
+        check)
+            shift
+            allowlist > /dev/null
+            if [ $# -eq 0 ]; then
+                check_revs HEAD --not --remotes
+            else
+                check_revs "$@"
+            fi
+            report ;;
+        pre-push) shift; allowlist > /dev/null; cmd_pre_push "$@" ;;
+        install) shift; cmd_install "$@" ;;
+        allowlist) allowlist ;;
+        --version) printf 'push-email-guard %s\n' "$VERSION" ;;
+        -h|--help|"") usage ;;
+        *) usage >&2; exit 2 ;;
+    esac
+}
+
+main "$@"

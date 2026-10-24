@@ -1,0 +1,27 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets.*
+.npmrc
+.pypirc
+
+# Local agent state
+.claude/settings.local.json
+
+# Working copies of upstream projects
+workdir/
+.scratch/
+
+# Misc
+.DS_Store
+node_modules/
+__pycache__/
+*.log

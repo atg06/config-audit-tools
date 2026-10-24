@@ -1,0 +1,4 @@
+# Shell scripts must keep LF line endings to run under sh
+*.sh text eol=lf
+tools/push-email-guard/push-email-guard text eol=lf
+.githooks/* text eol=lf

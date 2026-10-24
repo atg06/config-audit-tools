@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a push if any pushed commit has a non-noreply author/committer email.
+# Uses this repo's own extension: tools/push-email-guard
+exec sh "$(git rev-parse --show-toplevel)/tools/push-email-guard/push-email-guard" pre-push "$@"

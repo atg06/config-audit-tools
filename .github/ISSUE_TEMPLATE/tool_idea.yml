@@ -1,0 +1,39 @@
+name: Tool idea
+description: Propose a new defensive tool for tools/, or a new check for an existing one.
+title: "[tool idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tools here are small, read-only, defensive auditors or guards, ideally POSIX `sh` with no dependencies. See `CONTRIBUTING.md` for what a tool needs (README, tests, MIT license).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What risky setting, mistake or gap should be detected or prevented? Who runs into it?
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Why existing tools do not cover it
+      description: Name the tools you checked (in this repo and elsewhere, for example gitleaks, ssh-audit, Lynis, Scorecard) and what they miss. If an existing tool here could get a new check instead, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Example input, the finding it should report, severity, and exit code. Keep it small.
+    validations:
+      required: false
+  - type: checkboxes
+    id: defensive
+    attributes:
+      label: Defensive use
+      options:
+        - label: This tool is for defending systems I own or am allowed to test. Its main use is not attacking systems without permission.
+          required: true
+        - label: The proposal and examples contain no secrets or personal data.
+          required: true

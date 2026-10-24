@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Blocks commits that contain likely secrets or personal email addresses.
+# Enable once per clone:  git config core.hooksPath .githooks
+
+set -u
+
+blocked=0
+
+# Never allow secret-bearing files to be staged (NUL-separated: safe with spaces)
+while IFS= read -r -d '' f; do
+  base=${f##*/}
+  case "$base" in
+    .env.example) ;;
+    .env|.env.*|*.pem|*.key|*.p12|*.pfx|id_rsa*|id_ed25519*|id_ecdsa*|.git-credentials|.netrc|settings.local.json)
+      echo "BLOCKED: secret-bearing file staged: $f"
+      blocked=1 ;;
+  esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+# Scan added lines for secret patterns
+added=$(git diff --cached -U0 --no-color | grep -E '^\+' | grep -vE '^\+\+\+' || true)
+
+# Ignore obvious placeholders such as YOUR_API_KEY_HERE
+added=$(printf '%s\n' "$added" | grep -vE 'YOUR_[A-Z_]*_HERE|REPLACE_ME' || true)
+
+patterns=(
+  'sk-ant-[A-Za-z0-9_-]{8,}'
+  'sk-[A-Za-z0-9]{20,}'
+  'ghp_[A-Za-z0-9]{20,}'
+  'gh[ousr]_[A-Za-z0-9]{20,}'
+  'github_pat_[A-Za-z0-9_]{20,}'
+  'AKIA[0-9A-Z]{16}'
+  'AIza[0-9A-Za-z_-]{30,}'
+  'xox[baprs]-[A-Za-z0-9-]{10,}'
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+  '(api[_-]?key|secret|token|passw(or)?d)[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9/+_-]{16,}'
+)
+
+for p in "${patterns[@]}"; do
+  if printf '%s\n' "$added" | grep -qiE -- "$p"; then
+    echo "BLOCKED: staged changes match a secret pattern: $p"
+    blocked=1
+  fi
+done
+
+# Personal email addresses: anything that is not a GitHub noreply address,
+# a documentation domain (example.com/org/net, RFC 2606) or an obvious placeholder.
+emails=$(printf '%s\n' "$added" \
+  | grep -oiE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
+  | grep -viE '@users\.noreply\.github\.com$|noreply@|@(.*\.)?example\.(com|org|net)$|@(.*\.)?(test|invalid|localhost|example)$|^git@(github.com|gitlab.com|bitbucket.org)$|@openssh.com$|@lysator.liu.se$' \
+  || true)
+if [ -n "$emails" ]; then
+  echo "BLOCKED: staged changes contain email addresses that may be personal:"
+  printf '%s\n' "$emails" | sort -u | sed 's/^/  /'
+  blocked=1
+fi
+
+if [ "$blocked" -ne 0 ]; then
+  echo
+  echo "Commit refused. Remove the secret or personal data (use environment variables / .env,"
+  echo "placeholders like YOUR_API_KEY_HERE, or addresses at example.com)."
+  echo "If a real secret was ever pasted anywhere, revoke and rotate it."
+  exit 1
+fi
+exit 0

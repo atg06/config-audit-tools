@@ -1,0 +1,46 @@
+# config-audit-tools
+
+Small, read-only tools that find risky settings in your developer config: git, SSH and npm. Each tool is a single POSIX `sh` script with no dependencies, ships with tests, and never prints secret values.
+
+| Tool | What it does |
+|------|--------------|
+| [git-config-audit](tools/git-config-audit/) | Risky git config: TLS verification off, plaintext credential storage, tokens in URLs, unsafe protocols |
+| [ssh-config-audit](tools/ssh-config-audit/) | Risky OpenSSH client config: host-key checks off, agent/X11 forwarding to all hosts, weak algorithms |
+| [npmrc-audit](tools/npmrc-audit/) | Risky `.npmrc` settings: plaintext auth tokens, `strict-ssl=false`, http registries, credentials in URLs |
+| [push-email-guard](tools/push-email-guard/) | `pre-push` hook that blocks commits whose author/committer email is not on your allowlist |
+
+## Install
+
+```sh
+git clone https://github.com/atg06/config-audit-tools.git
+cd config-audit-tools
+sh install.sh            # into ~/.local/bin; or --prefix DIR, --dry-run, --uninstall
+```
+
+No root, no downloads, no changes to `PATH` or shell startup files.
+
+## Use
+
+```sh
+git-config-audit         # audits your effective git config
+ssh-config-audit         # audits ~/.ssh/config (follows Include)
+npmrc-audit              # audits ~/.npmrc and ./.npmrc
+```
+
+Exit codes: `0` nothing at or above the `--fail-on` level, `1` findings, `2` usage or I/O error. Every tool has `--help` and `--version`. Shared rules: [CONVENTIONS.md](CONVENTIONS.md).
+
+## Tests
+
+```sh
+sh tools/<tool>/tests/run.sh
+TEST_SHELL=dash dash tools/<tool>/tests/run.sh
+sh tests/install.sh
+```
+
+CI runs all suites under `sh` and `dash`, plus a gitleaks secret scan.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, see [SECURITY.md](SECURITY.md).
+
+MIT licensed, see [LICENSE](LICENSE).

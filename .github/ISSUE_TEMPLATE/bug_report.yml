@@ -1,0 +1,73 @@
+name: Bug report
+description: A tool gives a wrong result, crashes, or does not match its README.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security problems** (for example a tool that prints a secret or runs a command from a config file) must go through private vulnerability reporting instead, see `SECURITY.md`.
+
+        Before you paste output, remove tokens, passwords, private hostnames, usernames and email addresses. Replace them with placeholders such as `YOUR_TOKEN_HERE` or `user@example.com`.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Tool
+      description: Which part of the repository is affected?
+      options:
+        - "tool: git-config-audit"
+        - "tool: npmrc-audit"
+        - "tool: push-email-guard"
+        - "tool: ssh-config-audit"
+        - "repo: .githooks, CI or docs"
+        - "other (say which in the description)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: For a tool, the output of `--version` (for example `git-config-audit.sh --version`). For anything else, the commit SHA you used.
+      placeholder: "ssh-config-audit 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and shell
+      description: Operating system and the shell that ran the tool (for example `sh` = dash, bash, busybox ash, Git for Windows sh). Add the `git` or `ssh -V` version if relevant.
+      placeholder: "Ubuntu 24.04, dash 0.5.12, git 2.43.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact command and a minimal config or input that triggers the problem.
+      placeholder: |
+        1. Create a file `test.config` containing ...
+        2. Run `sh tools/git-config-audit/git-config-audit.sh --file test.config`
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead? Include the output and the exit code (`echo $?`).
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed secrets and personal data from the output.
+          required: true
