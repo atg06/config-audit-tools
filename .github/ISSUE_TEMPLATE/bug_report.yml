@@ -17,6 +17,7 @@ body:
       options:
         - "tool: file-disguise-audit"
         - "tool: git-config-audit"
+        - "tool: inbox-rule-audit"
         - "tool: lookalike-domain-audit"
         - "tool: mail-auth-audit"
         - "tool: npmrc-audit"

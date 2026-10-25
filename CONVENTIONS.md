@@ -40,7 +40,7 @@ is not an error: print "no ... found" and exit 0.
 
 - ID = 3-letter tool prefix + 3 digits: `GCA` git-config-audit, `SCA`
   ssh-config-audit, `NPA` npmrc-audit, `MAA` mail-auth-audit, `FDA`
-  file-disguise-audit, `LDA` lookalike-domain-audit. IDs are stable; never reuse one.
+  file-disguise-audit, `LDA` lookalike-domain-audit, `IRA` inbox-rule-audit. IDs are stable; never reuse one.
 - Levels: HIGH (breaks authentication/confidentiality, or leaks a secret),
   MEDIUM (weakens protection), LOW (hardening, `--strict`), INFO (review).
 - Line format: `LEVEL  ID key: message [origin]`, level padded to 6 chars,

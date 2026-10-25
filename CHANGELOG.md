@@ -20,6 +20,13 @@ Every tool prints the project version with `--version`.
   typos, TLD swaps, hyphen/extra-word names, trusted domain as a subdomain,
   `user@` in URLs, IP and obfuscated-IP hosts); checks LDA001-LDA018, prints
   only the host. Tests: 182; added to `install.sh` (seven tools).
+- `inbox-rule-audit`: offline, read-only auditor for a CSV export of Exchange /
+  Microsoft 365 inbox rules (`Get-InboxRule -IncludeHidden | Export-Csv`):
+  forwarding or redirecting outside `--internal-domain`, delete-all rules, mail
+  moved to rarely checked folders (RSS Subscriptions, Archive, Conversation
+  History, ...), mark-all-read, invoice/payment/phishing keyword rules,
+  near-empty rule names; checks IRA001-IRA010 and IRA090-IRA092, prints only
+  domains, never full addresses. Tests: 149; added to `install.sh` (eight tools).
 
 ## [0.1.0] - Unreleased
 
