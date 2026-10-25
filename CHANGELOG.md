@@ -14,6 +14,12 @@ Every tool prints the project version with `--version`.
   behind a document/image name, double extensions, right-to-left override,
   risky and macro-enabled types); checks FDA001-FDA011, reads only the first
   64 bytes. Tests: 147; added to `install.sh` (six tools).
+- `lookalike-domain-audit`: offline, read-only auditor that flags phishing-style
+  lookalikes of trusted domains in a list of domains/URLs (punycode and UTF-8
+  homographs with mixed-script detection, 0/o 1/l rn/m swaps, one-letter
+  typos, TLD swaps, hyphen/extra-word names, trusted domain as a subdomain,
+  `user@` in URLs, IP and obfuscated-IP hosts); checks LDA001-LDA018, prints
+  only the host. Tests: 182; added to `install.sh` (seven tools).
 
 ## [0.1.0] - Unreleased
 

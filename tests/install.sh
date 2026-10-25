@@ -11,7 +11,7 @@ trap 'rm -rf "$WORK"' EXIT
 export HOME="$WORK/home"
 mkdir -p "$HOME"
 PATH_ORIG=$PATH
-NAMES='push-email-guard git-config-audit ssh-config-audit npmrc-audit mail-auth-audit file-disguise-audit'
+NAMES='push-email-guard git-config-audit ssh-config-audit npmrc-audit mail-auth-audit file-disguise-audit lookalike-domain-audit'
 
 PASS=0; FAIL=0
 ok()   { PASS=$((PASS + 1)); printf 'ok   - %s\n' "$1"; }
@@ -41,6 +41,7 @@ src_of() {
         npmrc-audit) echo "$ROOT/tools/npmrc-audit/npmrc-audit.sh" ;;
         mail-auth-audit) echo "$ROOT/tools/mail-auth-audit/mail-auth-audit.sh" ;;
         file-disguise-audit) echo "$ROOT/tools/file-disguise-audit/file-disguise-audit.sh" ;;
+        lookalike-domain-audit) echo "$ROOT/tools/lookalike-domain-audit/lookalike-domain-audit.sh" ;;
     esac
 }
 all_installed() { # all_installed DIR: every tool present, executable, identical to source
@@ -70,7 +71,7 @@ expect 0 "--dry-run exits 0" inst --dry-run
 snapshot "$HOME" > "$WORK/snap2"
 _desc="--dry-run creates no files or directories in HOME"; check cmp -s "$WORK/snap1" "$WORK/snap2"
 _desc="--dry-run does not create ~/.local"; check test ! -e "$HOME/.local"
-count_is "would install" 6 "--dry-run lists all six tools"
+count_is "would install" 7 "--dry-run lists all seven tools"
 contains "would create directory $BIN" "--dry-run mentions the default prefix"
 expect 0 "--dry-run --prefix exits 0" inst --dry-run --prefix "$WORK/dry"
 _desc="--dry-run --prefix does not create the prefix"; check test ! -e "$WORK/dry"
@@ -78,13 +79,13 @@ _desc="--dry-run --prefix does not create the prefix"; check test ! -e "$WORK/dr
 # --- install (default prefix)
 PATH=$PATH_ORIG
 expect 0 "install into default ~/.local/bin exits 0" inst
-_desc="all six tools installed, executable and identical to source"; check all_installed "$BIN"
+_desc="all seven tools installed, executable and identical to source"; check all_installed "$BIN"
 _desc="installed names have no .sh suffix"; check test ! -e "$BIN/git-config-audit.sh" -a ! -e "$BIN/ssh-config-audit.sh"
-contains "installed 6, up to date 0, left alone 0" "install summary"
+contains "installed 7, up to date 0, left alone 0" "install summary"
 contains "is not on your PATH" "PATH hint printed when prefix is not on PATH"
 _desc="no shell profile written"; check test ! -e "$HOME/.profile" -a ! -e "$HOME/.bashrc" -a ! -e "$HOME/.zshrc"
 _n=$(ls -A "$BIN" | wc -l | tr -d ' ')
-if [ "$_n" -eq 6 ]; then ok "no temp files left in prefix"; else fail "no temp files left in prefix (found $_n entries)"; fi
+if [ "$_n" -eq 7 ]; then ok "no temp files left in prefix"; else fail "no temp files left in prefix (found $_n entries)"; fi
 expect 0 "installed git-config-audit runs" "$BIN/git-config-audit" --version
 contains "git-config-audit 0.1.0" "installed git-config-audit reports 0.1.0"
 expect 0 "installed ssh-config-audit runs" "$BIN/ssh-config-audit" --version
@@ -95,8 +96,8 @@ contains "push-email-guard 0.1.0" "installed push-email-guard reports 0.1.0"
 # --- idempotent reinstall
 snapshot "$BIN" > "$WORK/snap1"
 expect 0 "reinstall exits 0" inst
-count_is "^up to date:" 6 "reinstall reports all tools up to date"
-contains "installed 0, up to date 6" "reinstall summary"
+count_is "^up to date:" 7 "reinstall reports all tools up to date"
+contains "installed 0, up to date 7" "reinstall summary"
 snapshot "$BIN" > "$WORK/snap2"
 _desc="reinstall changes nothing"; check cmp -s "$WORK/snap1" "$WORK/snap2"
 
@@ -130,16 +131,16 @@ printf 'keep me\n' > "$BIN/mytool"
 mkdir -p "$BIN/subdir"
 snapshot "$BIN" > "$WORK/snap1"
 expect 0 "--uninstall --dry-run exits 0" inst --uninstall --dry-run
-count_is "would remove" 6 "--uninstall --dry-run lists six removals"
+count_is "would remove" 7 "--uninstall --dry-run lists seven removals"
 snapshot "$BIN" > "$WORK/snap2"
 _desc="--uninstall --dry-run removes nothing"; check cmp -s "$WORK/snap1" "$WORK/snap2"
 expect 0 "--uninstall exits 0" inst --uninstall
-contains "removed 6, not installed 0, left alone 0" "uninstall summary"
-_desc="uninstall removed all six tools"; check none_installed "$BIN"
+contains "removed 7, not installed 0, left alone 0" "uninstall summary"
+_desc="uninstall removed all seven tools"; check none_installed "$BIN"
 _desc="uninstall left other files and dirs alone"; check test -f "$BIN/mytool" -a -d "$BIN/subdir"
 _desc="uninstall left the prefix directory"; check test -d "$BIN"
 expect 0 "second --uninstall exits 0" inst --uninstall
-count_is "not installed:" 6 "second uninstall reports nothing installed"
+count_is "not installed:" 7 "second uninstall reports nothing installed"
 expect 1 "uninstall with a foreign file exits 1" inst --uninstall --prefix "$P3"
 _desc="uninstall keeps the foreign file"; check grep -q "not ours" "$P3/ssh-config-audit"
 _desc="uninstall still removes our tools next to it"; check test ! -e "$P3/push-email-guard" -a ! -e "$P3/git-config-audit"

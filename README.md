@@ -1,6 +1,6 @@
 # config-audit-tools
 
-Small, read-only tools that find risky settings in your developer config (git, SSH, npm) and anti-spoofing mail DNS records. Each tool is a single POSIX `sh` script with no dependencies, ships with tests, and never prints secret values.
+Small, read-only tools that find risky settings in your developer config (git, SSH, npm), anti-spoofing mail DNS records, disguised files and lookalike domains. Each tool is a single POSIX `sh` script with no dependencies, ships with tests, and never prints secret values.
 
 | Tool | What it does |
 |------|--------------|
@@ -9,6 +9,7 @@ Small, read-only tools that find risky settings in your developer config (git, S
 | [npmrc-audit](tools/npmrc-audit/) | Risky `.npmrc` settings: plaintext auth tokens, `strict-ssl=false`, http registries, credentials in URLs |
 | [mail-auth-audit](tools/mail-auth-audit/) | Weak anti-spoofing DNS records of a domain: SPF, DMARC, optional DKIM; works offline on saved record text |
 | [file-disguise-audit](tools/file-disguise-audit/) | Disguised files in Downloads or any folder: executable bytes behind a .pdf/.jpg name, `invoice.pdf.exe`, right-to-left override, macro-enabled Office files |
+| [lookalike-domain-audit](tools/lookalike-domain-audit/) | Phishing-style lookalikes of your trusted domains in a list of links, offline: `paypa1.com`, `paypal.com.evil.example`, punycode homographs, `user@` tricks, IP hosts |
 | [push-email-guard](tools/push-email-guard/) | `pre-push` hook that blocks commits whose author/committer email is not on your allowlist |
 
 ## Install
@@ -29,6 +30,7 @@ ssh-config-audit         # audits ~/.ssh/config (follows Include)
 npmrc-audit              # audits ~/.npmrc and ./.npmrc
 mail-auth-audit example.com   # SPF, DMARC (dig or nslookup); or --file records.txt
 file-disguise-audit      # disguised files in ~/Downloads (or given paths; -r for sub-folders)
+lookalike-domain-audit --trust paypal.com links.txt   # lookalike domains in a list of URLs (offline)
 ```
 
 Exit codes: `0` nothing at or above the `--fail-on` level, `1` findings, `2` usage or I/O error. Every tool has `--help` and `--version`. Shared rules: [CONVENTIONS.md](CONVENTIONS.md).
