@@ -118,6 +118,9 @@ Nothing is resolved.
   as LDA004 only. IDNA mapping/normalisation (UTS 46) is not applied.
 - Character swaps are folded only as listed above; other tricks (`cl` for
   `d`, two typos at once) are not detected.
+- Glued-word matches (LDA012/LDA013) can hit unrelated words
+  (`pineapple.com` for trusted `apple.com`) and your own extra domains
+  (`paypalobjects.com`, `paypal.me`). Add domains you own with `--trust`.
 - Reading stdin from a terminal waits for input like `cat`; end it with Ctrl-D.
 - Lines over 2048 bytes are skipped (LDA018), and only the first word of a
   line is used.

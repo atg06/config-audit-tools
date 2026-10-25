@@ -356,7 +356,7 @@ function check_line(line,   tok, m, scheme, rest, auth, k, at, ui, host, L, n, j
             if (done) { report("MEDIUM", "LDA013", "trusted name \"" tn "\" combined with other words (trusted: " tr ")"); continue }
         }
         np = split(h2, P, ".")
-        for (k = 1; k < np - (RSUF ~ /\./ ? 2 : 1); k++) if (P[k] == tn || fold(P[k]) == fold(tn)) done = 1
+        for (k = 1; k < np - (RSUF ~ /\./ ? 2 : 1); k++) if (P[k] == tn || fold(P[k]) == fold(tn) || index("-" P[k] "-", "-" tn "-")) done = 1
         if (done) report("MEDIUM", "LDA014", "trusted name \"" tn "\" used as a subdomain of " safe(RREG))
     }
 }

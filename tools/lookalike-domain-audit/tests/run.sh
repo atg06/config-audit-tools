@@ -197,6 +197,8 @@ contains "MEDIUM LDA014 paypal.evil.example" "LDA014"
 contains "subdomain of evil.example" "LDA014 names the real domain"
 expect 1 "swapped name as label" one 'appie.login.example'
 contains "LDA014" "LDA014 with swap"
+expect 1 "name-dash-word as label" one 'paypal-com.evil.example'
+contains "MEDIUM LDA014 paypal-com.evil.example" "LDA014 hyphen label"
 
 # --- LDA015 odd characters
 expect 1 "percent host" one 'https://p%61ypal.com/'
