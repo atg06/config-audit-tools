@@ -6,6 +6,7 @@ Thanks for helping. This project collects small, read-only, defensive tools for 
 
 - Open an issue first for anything bigger than a typo, so we can agree on the approach. Pick **Bug report** or **Tool idea** (blank issues are turned off).
 - Security problems go through private vulnerability reporting, never a public issue. See [SECURITY.md](SECURITY.md).
+- Everyone taking part follows our [Code of Conduct](CODE_OF_CONDUCT.md) (Contributor Covenant 2.1). Report conduct problems privately, as described there.
 - Defensive use only. We do not accept tools whose main use is attacking systems without permission.
 - Never include secrets, tokens or personal data, even fake-looking ones. Use placeholders like `YOUR_API_KEY_HERE` and addresses at `example.com`. This also applies to tool output pasted into issues.
 
