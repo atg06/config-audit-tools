@@ -21,6 +21,8 @@ cd config-audit-tools
 sh install.sh            # into ~/.local/bin; or --prefix DIR, --dry-run, --uninstall
 ```
 
+> **Install only from this GitHub repository.** We do not publish this anywhere else (no npm or PyPI account); a copy elsewhere is not ours.
+
 No root, no downloads, no changes to `PATH` or shell startup files.
 
 ## Use
