@@ -17,8 +17,10 @@ permissions:
 
 jobs:
   analysis:
-    # Scorecard cannot read private repos with the default token: run only once public (skips if visibility is unknown).
-    if: ${{ github.event.repository.visibility == 'public' }}
+    # Scorecard cannot read private repos with the default token: skip on private repos.
+    # Scheduled runs carry no repository object in their event payload, so test
+    # "not private" instead of "visibility == public" (which skipped every weekly run).
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       security-events: write # upload SARIF to code scanning
