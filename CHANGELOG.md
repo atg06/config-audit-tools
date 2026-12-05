@@ -33,7 +33,6 @@ First release. The tools were first developed in a larger repository and moved h
   History, ...), mark-all-read, invoice/payment/phishing keyword rules,
   near-empty rule names; checks IRA001-IRA010 and IRA090-IRA092, prints only
   domains, never full addresses. Tests: 149; added to `install.sh` (eight tools).
-
 - `push-email-guard`: `pre-push` hook that blocks a push if any pushed commit
   has an author or committer email outside an allowlist (default:
   `*@users.noreply.github.com`). Tests: 34.
