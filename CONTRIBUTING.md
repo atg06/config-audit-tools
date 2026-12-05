@@ -23,7 +23,7 @@ git config core.hooksPath .githooks   # secret scan on commit, email check on pu
 - POSIX `sh`, no dependencies if possible. Follow [CONVENTIONS.md](CONVENTIONS.md).
 - Required: `README.md` (what, install, usage, exit codes), the source, `tests/run.sh`, and an MIT `LICENSE`.
 - Support `--version` and `--help`. Never print secret values.
-- Add the tool to `install.sh`, `tests/install.sh`, the table in `README.md` and the dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml` (CI checks the dropdown).
+- Add the tool to `install.sh`, `tests/install.sh`, the table in `README.md` and the dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml` (CI checks the README table, `install.sh` and the dropdown against `tools/`).
 - Run the tests with both shells before opening a PR (CI does the same):
 
   ```sh

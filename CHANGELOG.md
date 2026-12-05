@@ -8,8 +8,14 @@ Every tool prints the project version with `--version`.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
+First release. The tools were first developed in a larger repository and moved here on 2026-10-24.
+
 ### Added
 
+- `tests/tool-sync.sh`: CI fails when a tool is missing from the README table
+  or `install.sh`, or when tools print different versions.
 - `file-disguise-audit`: read-only auditor for disguised files (executable bytes
   behind a document/image name, double extensions, right-to-left override,
   risky and macro-enabled types); checks FDA001-FDA011, reads only the first
@@ -27,12 +33,6 @@ Every tool prints the project version with `--version`.
   History, ...), mark-all-read, invoice/payment/phishing keyword rules,
   near-empty rule names; checks IRA001-IRA010 and IRA090-IRA092, prints only
   domains, never full addresses. Tests: 149; added to `install.sh` (eight tools).
-
-## [0.1.0] - Unreleased
-
-First release. The tools were first developed in a larger repository and moved here on 2026-10-24.
-
-### Added
 
 - `push-email-guard`: `pre-push` hook that blocks a push if any pushed commit
   has an author or committer email outside an allowlist (default:
