@@ -53,4 +53,6 @@ CI runs all suites under `sh` and `dash`, plus a gitleaks secret scan.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, see [SECURITY.md](SECURITY.md).
 
-MIT licensed, see [LICENSE](LICENSE).
+Apache-2.0 licensed, see [LICENSE](LICENSE).
+
+Previously released under MIT; since 2026-12-17 licensed under Apache-2.0.

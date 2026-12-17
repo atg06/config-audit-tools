@@ -10,7 +10,7 @@ deviate, it says why in its README. Written from the existing tools
 tools/<kebab-name>/
   <kebab-name>[.sh]   POSIX sh, #!/bin/sh, no bashisms (must run under dash)
   README.md           what/why, checks table, install, usage, tests, limitations
-  LICENSE             MIT
+  LICENSE             Apache-2.0
   tests/run.sh        self-contained test suite
 ```
 

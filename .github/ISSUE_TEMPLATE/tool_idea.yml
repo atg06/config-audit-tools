@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Tools here are small, read-only, defensive auditors or guards, ideally POSIX `sh` with no dependencies. See `CONTRIBUTING.md` for what a tool needs (README, tests, MIT license).
+        Tools here are small, read-only, defensive auditors or guards, ideally POSIX `sh` with no dependencies. See `CONTRIBUTING.md` for what a tool needs (README, tests, Apache-2.0 license).
   - type: textarea
     id: problem
     attributes:

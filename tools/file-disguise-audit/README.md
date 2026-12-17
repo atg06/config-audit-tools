@@ -85,4 +85,4 @@ Fixtures are harmless files made by the test (a few header bytes such as
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).

@@ -66,4 +66,4 @@ Uses a throwaway `HOME` and fake files; your real `~/.npmrc` is never read.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).

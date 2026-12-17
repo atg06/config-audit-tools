@@ -181,4 +181,4 @@ The tests use only hand-made CSV files with `example` domains (RFC 2606).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).

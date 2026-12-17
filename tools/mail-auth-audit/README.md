@@ -106,4 +106,4 @@ The tests use only fake record files and never touch the network.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
