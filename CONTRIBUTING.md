@@ -40,8 +40,7 @@ git config core.hooksPath .githooks   # secret scan on commit, email check on pu
 
 ## Good first issues
 
-1. `push-email-guard`: accept `-V` as well as `--version`, like the other tools, and add a test.
-2. `push-email-guard` tests: run the tool with `${TEST_SHELL:-sh}` instead of a hard-coded `sh`, so the CI dash run really uses dash (see `audit()` in the other suites).
-3. `git-config-audit`: GCA003 misses a token used as the username alone (`https://TOKEN@host`); flag known token prefixes such as `ghp_`, `github_pat_` and `glpat-` without printing the value.
-4. `git-config-audit`: new check for `http.sslVersion` set to `sslv3`, `tlsv1`, `tlsv1.0` or `tlsv1.1`.
-5. `ssh-config-audit`: SCA005 does not expand wildcards in algorithm lists such as `Ciphers +aes*-cbc`; match the pattern against the weak list.
+1. `push-email-guard` tests: run the tool with `${TEST_SHELL:-sh}` instead of a hard-coded `sh`, so the CI dash run really uses dash (see `audit()` in the other suites).
+2. `git-config-audit`: GCA003 misses a token used as the username alone (`https://TOKEN@host`); flag known token prefixes such as `ghp_`, `github_pat_` and `glpat-` without printing the value.
+3. `git-config-audit`: new check for `http.sslVersion` set to `sslv3`, `tlsv1`, `tlsv1.0` or `tlsv1.1`.
+4. `ssh-config-audit`: SCA005 does not expand wildcards in algorithm lists such as `Ciphers +aes*-cbc`; match the pattern against the weak list.

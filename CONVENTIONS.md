@@ -63,8 +63,8 @@ is not an error: print "no ... found" and exit 0.
 
 - `push-email-guard` is a git hook with subcommands (`check`, `pre-push`,
   `install`, `allowlist`), not an auditor: no `--strict/--fail-on/--file`,
-  version only as `--version` (no `-V`), no finding IDs; exit 1 means a
-  disallowed email was found. Its script has no `.sh` suffix.
+  no finding IDs; exit 1 means a disallowed email was found. Its script has
+  no `.sh` suffix.
 - `git-config-audit` takes `-C DIR` and a single `--file`.
 - `push-email-guard` tests print `N passed, M failed` with a leading blank line;
   git-config-audit and ssh-config-audit print it without one (cosmetic).

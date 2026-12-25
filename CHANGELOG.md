@@ -8,6 +8,11 @@ Every tool prints the project version with `--version`.
 
 ## [Unreleased]
 
+### Changed
+
+- `push-email-guard`: `-V` now works as a short alias for `--version`, like the
+  other tools. Tests: 36 (was 34).
+
 ## [0.1.0] - 2026-12-05
 
 First release. The tools were first developed in a larger repository and moved here on 2026-10-24.

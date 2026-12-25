@@ -99,6 +99,8 @@ expect 0 "real push of new clean branch succeeds" git push origin HEAD:refs/head
 # --- usage / errors
 expect 2 "unknown command exits 2" sh "$TOOL" bogus
 expect 0 "--version works" sh "$TOOL" --version
+expect 0 "-V works" sh "$TOOL" -V
+contains "push-email-guard 0.1.0" "-V prints the same as --version"
 cd "$WORK" || exit 2
 expect 2 "check outside a repo exits 2" sh "$TOOL" check
 

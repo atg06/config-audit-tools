@@ -14,7 +14,7 @@ Usage:
   push-email-guard pre-push <remote> [url]  Hook mode: read ref lines from stdin
   push-email-guard install [--force]        Install as this repository's pre-push hook
   push-email-guard allowlist                Print the effective allowlist
-  push-email-guard --version | --help
+  push-email-guard -V | --version | --help
 
 Allowlist (glob patterns, case-insensitive), merged from:
   git config --add pushEmailGuard.allow '<pattern>'
@@ -122,7 +122,7 @@ cmd_pre_push() {
 
 main() {
     git rev-parse --git-dir >/dev/null 2>&1 || {
-        case ${1:-} in -h|--help|--version|"") ;; *) die "not inside a git repository" ;; esac
+        case ${1:-} in -h|--help|-V|--version|"") ;; *) die "not inside a git repository" ;; esac
     }
     TMPD=$(mktemp -d 2>/dev/null || mktemp -d -t peg) || die "mktemp failed"
     trap 'rm -rf "$TMPD"' EXIT INT TERM
@@ -142,7 +142,7 @@ main() {
         pre-push) shift; allowlist > /dev/null; cmd_pre_push "$@" ;;
         install) shift; cmd_install "$@" ;;
         allowlist) allowlist ;;
-        --version) printf 'push-email-guard %s\n' "$VERSION" ;;
+        -V|--version) printf 'push-email-guard %s\n' "$VERSION" ;;
         -h|--help|"") usage ;;
         *) usage >&2; exit 2 ;;
     esac
